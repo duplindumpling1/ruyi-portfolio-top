@@ -773,6 +773,89 @@ html[data-font]:has(body[data-panel=cover]),body[data-panel=cover],body[data-pan
 :root{--folio-black:"Desk Intro","Desk Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 #profile:not([data-visible]){--folio-black:"Desk Intro","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 </style>
+<style id="folioNavStyle">
+/* One navigation control for the project sheets, viewers and loading screens. */
+:root {--return-inset:max(20px,env(safe-area-inset-left,0px))}
+a.desk-return.folio-back{
+ display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;
+ box-sizing:border-box;min-height:44px;min-width:112px;margin:0;padding:0 14px;
+ background:#173d50;color:#fff;border:1px solid #ffffff40;border-radius:11px;
+ box-shadow:0 2px 5px #102b3b26;font-size:15px;font-weight:700;letter-spacing:0;
+ text-decoration:none;line-height:1.25;white-space:nowrap;touch-action:manipulation;
+}
+a.desk-return.folio-back svg{display:block;flex:none;width:19px;height:19px;color:inherit}
+a.desk-return.folio-back:focus-visible{outline:3px solid #1978bd;outline-offset:3px;box-shadow:0 0 0 3px white}
+@media(hover:hover){a.desk-return.folio-back:hover{background:#125d70;color:white;text-decoration:none}}
+a.desk-return.folio-back:active{background:#102f40;color:white}
+@media(max-width:760px){
+ :root{--return-inset:max(12px,env(safe-area-inset-left,0px))}
+ a.desk-return.folio-back{min-width:100px;padding:0 10px;gap:5px;font-size:14px}
+}
+@media(max-width:365px){
+ a.desk-return.folio-back{min-width:92px;padding:0 7px;gap:4px;font-size:13px}
+}
+@media print{a.folio-back.desk-return{display:none}}
+@media screen{
+ .shell .mast>.folio-back{display:none}
+ body[data-panel=project] .mast>.folio-back{display:inline-flex}
+ body[data-panel=project] .mast>.brand,body[data-panel=project] .mast nav a[data-go=works]{display:none}
+ body[data-panel=project] .mast{margin-left:var(--return-inset)}
+ .loading>.folio-back,.report-loading>.folio-back,[data-case=album] body>.folio-back{
+   position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:var(--return-inset);z-index:2
+ }
+ html[data-case]{scroll-padding-top:80px}
+ [data-case] .back-bar{position:sticky;top:0;z-index:30}
+ [data-case=screening] #app header{padding-left:var(--return-inset)}
+ /* Keep the header inside the animated report. The paper folds with its navigation. */
+ [data-case] :is(.top,.topline).back-bar{
+   margin-inline:min(0px,calc((100% - 100vw)/2 + var(--return-inset)));
+   gap:clamp(9px,2vw,24px);background:#f3f7f8;
+ }
+ [data-case] :is(.top,.topline).back-bar:before{
+   content:"";position:absolute;inset:0;z-index:-1;background:inherit;
+   box-shadow:0 0 0 100vmax #f3f7f8;clip-path:inset(0 -100vmax);pointer-events:none
+ }
+ [data-case] .back-bar .brand{margin-right:auto;white-space:nowrap}
+ [data-case] header.top{height:70px}
+ [data-case=freight] .is-panel .flow,[data-case=production] .guide{top:70px}
+ [data-case=report] .topline nav .site{display:inline-flex}
+ [data-case=calculator] .mast .rail{max-width:none;width:auto;margin-inline:var(--return-inset);gap:clamp(16px,2.1vw,38px);padding:0}
+ [data-case=workbench] .panel-tools{padding-left:var(--return-inset)}
+}
+@media screen and (min-width:981px){
+ [data-case=workbench] .panel-tools{position:fixed;inset:0 0 auto;gap:24px}
+ [data-case=workbench] #side{top:68px}
+ [data-case=workbench] body{padding-top:68px}
+}
+@media screen and (max-width:760px){
+ [data-case] header.top,[data-case] header.topline{height:60px;min-height:60px}
+ [data-case=calculator] .mast .rail{grid-template-columns:auto 1fr auto;gap:0 14px}
+ [data-case=calculator] .mast .rail .logo{justify-self:start}
+ [data-case=calculator]{scroll-padding-top:108px}
+}
+@media screen and (max-width:760px){
+ /* The annual report measures its own scrollport. Keep the control off its pages. */
+ [data-case=album] body{--bar-h:calc(54px + max(10px,env(safe-area-inset-top,0px)));padding-top:var(--bar-h)}
+ [data-case=album] #stage{height:calc(100vh - var(--bar-h));height:calc(100dvh - var(--bar-h))}
+}
+@media screen and (max-width:380px){
+ [data-case=screening] #app header{padding-inline:7px}
+ [data-case=screening] #app .folio-nav #brand #name{display:none}
+ [data-case=screening] #app .folio-nav #brand{margin-left:4px;padding-left:4px;min-width:23px}
+ [data-case=screening] #app .tools{gap:2px}
+ [data-case=report] .topline .brand{display:none}
+ [data-case] header.top .brand svg{display:none}
+}
+@media screen and (max-width:414px){
+ [data-case=screening]:lang(en) #app header{padding-inline:6px}
+ [data-case=screening]:lang(en) #app .folio-nav #brand #name{display:none}
+ [data-case=screening]:lang(en) .folio-nav a.desk-return.folio-back{font-size:12px;gap:3px;padding-inline:6px}
+}
+@media screen and (max-width:345px){
+ [data-case=screening] #app .tools #language button{padding:0 3px;font-size:12px}
+ [data-case=screening] #app .tools :is(#about,#mapOpen){padding-inline:4px}
+}
+</style>
 <style>body[data-panel=pending] .shell{visibility:hidden}</style></head>
 <body data-panel="cover">
   <script>if(location.hash&&!/^#(?:[abc]\/)?(?:cover|map|about)$/.test(location.hash))document.body.dataset.panel='pending'</script>
@@ -926,7 +1009,7 @@ const works = [
     prompt:"",
     blurb:"现场班组在 App 上接班、上报筛分量，遇到故障可派修和验收。网页端串起每批货的放货、分配和实提记录，货主还能查看年度操作量、买家流向和堆存费。",
     value:"设计真正自下而上，整合每一位使用者的建议。梳理班组作业和货代岗位的操作规则，借助 AI 编程搭建双端原型。根据业务人员的试用反馈调整流程，整理字段、权限和异常处理规则，交付开发团队。",
-    artifact:"网页端与手机端交互原型", demo:"case-freight.html"
+    artifact:"网页端与手机端交互原型", demo:"case-freight.html?v=nav"
   },
   {
     id:"workflow", zh:"大客户报告工作流", short:"报告|工作流", tab:"报告工作流", type:"",
@@ -1321,7 +1404,7 @@ const getParent = page => isRecord(page)||viewers[page]||page==='report'?'works'
 const controls = page => {
   if(viewers[page])return '';
   if(page==='cover')return '<a href="#a/about" data-section="about" class="about-jump" lang="en"><i aria-hidden="true"></i>ABOUT ME</a>'+go('works','打开档案 <kbd>回车</kbd>','open-cta');
-  const back=go(getParent(page),`<kbd>退出</kbd> ${getParent(page)==='works'?'返回目录':'返回封面'}`,'back');
+  const back=go(getParent(page),`<kbd>退出</kbd> ${getParent(page)==='works'?'返回桌面':'返回封面'}`,'back');
   if(isRecord(page)){
     const n=indexOf(page);
     return `${back}<div class="paging">${go('file/'+works[(n+works.length-1)%works.length].id,'上一件')}<span class="mono">${no(n)} / ${no(works.length-1)}</span>${go('file/'+works[(n+1)%works.length].id,'下一件')}</div>`;
@@ -1329,11 +1412,31 @@ const controls = page => {
   if(page==='works')return back+'<div class="browse">'+go('file/'+works[0].id,'项目介绍','uline')+go('workflow','工作流程','uline')+'</div>';
   return back+go('works','作品目录','uline');
 };
+// Preserve the native link and the viewer-specific route (including the report's reverse fold).
+const backArrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+const backLink=go('works',backArrow+'返回桌面','desk-return folio-back');
+document.querySelector('.mast').insertAdjacentHTML('afterbegin',backLink);
+function installBackLink(doc,page){
+  const slots={screening:'.folio-nav',freight:'header.top',production:'header.top',
+    report:'.topline',calculator:'.mast .rail',album:'body',workbench:'.panel-tools'};
+  const slot=doc.querySelector(slots[page]);
+  if(!slot)return;
+  const link=doc.querySelector(page==='report'?'a.site[href$="#a/works"]':'.desk-return')||doc.createElement('a');
+  const label=doc.getElementById('backText')||doc.createTextNode('返回桌面');
+  link.replaceChildren(label);
+  link.insertAdjacentHTML('afterbegin',backArrow);
+  link.classList.add('desk-return','folio-back');
+  slot.prepend(link);
+  slot.closest('header')?.classList.add('back-bar');
+  doc.documentElement.dataset.case=page;
+  doc.head.append(document.getElementById('folioNavStyle').cloneNode(true));
+}
+
 function getPage(page){
   if(viewers[page]){
     const label=page==='production'?'生产管理 APP 原型':works.find(w=>w.id===viewers[page]).zh;
     if(page==='workbench')return deskLoading()+'<iframe title="个人数字化工作台" name="workbench" inert></iframe>';
-    return `<div class="loading" role="status">正在打开${label}… ${go('works','返回桌面','uline')}</div><iframe title="${label}" name="${page==='album'?'portAnnual':page}"></iframe>`;
+    return `<div class="loading" role="status">正在打开${label}… ${backLink}</div><iframe title="${label}" name="${page==='album'?'portAnnual':page}"></iframe>`;
   }
   if(page==='cover')return envelope();
   if(page==='works')return worksIndex();
@@ -1382,6 +1485,7 @@ function openFees(button){
    const exit=doc.querySelector('.desk-return');
    if(!exit)return;
    dialog.querySelector('button').remove();
+   installBackLink(doc,'calculator');
    exit.lastChild.textContent='返回面板';
    exit.href=new URL(pathFor('dashboard'),location.href).href;exit.target='_top';
    exit.addEventListener('click',e=>{e.preventDefault();back()});
@@ -1404,8 +1508,9 @@ function swapCase(page,prev){
  if(!before)return false;
  let target=group.querySelector('iframe[name="'+page+'"]');
  if(target&&!target.classList.contains('ready'))return false;
- before.inert=true;before.classList.add('awaiting');
+ before.inert=true;
  if(target){
+  before.classList.add('awaiting');
   target.inert=false;target.classList.remove('awaiting');
   const doc=target.contentDocument;
   if(page==='freight'&&panels.has(page))setPanelRoute(panels.get(page));
@@ -1414,6 +1519,9 @@ function swapCase(page,prev){
  }else{
   const nodes=document.createElement('template');nodes.innerHTML=getPage(page);
   target=nodes.content.querySelector('iframe');
+  target.style.position='absolute';
+  target.style.inset='0';
+  nodes.content.querySelector('.loading').style.zIndex='1';
   prepareCase(nodes.content,page,true,target,group);
   group.append(nodes.content);
  }
@@ -1489,10 +1597,16 @@ function prepareCase(source,page,swap,frame=source.querySelector('iframe'),layer
       const pending=layer.querySelector('.loading')||source.querySelector('.loading');
       if(!pending)return;
       pending.classList.remove('desk-boot');
-      pending.innerHTML='页面未能载入。'+go('works','返回桌面','uline');
+      pending.innerHTML='页面未能载入。'+backLink;
       return;
     }
     setTypeface(doc);
+    installBackLink(doc,page);
+    if(swap){
+      layer.querySelector('iframe.ready[inert]')?.classList.add('awaiting');
+      frame.style.removeProperty('position');
+      frame.style.removeProperty('inset');
+    }
     if(page==='workbench')enterDesk(layer,frame,started);
     else{
       layer.querySelector('.loading').remove();
@@ -1685,7 +1799,7 @@ function openReport(from){
   const loading=document.createElement('div');
   loading.className='report-loading';
   loading.setAttribute('role','status');
-  loading.innerHTML='正在打开'+report.zh+'… '+go('works','返回桌面','uline');
+  loading.innerHTML='正在打开'+report.zh+'… '+backLink;
   const active={frame,from,close,returning:false};
   reportOverlay=active;
   function close(){
@@ -1741,6 +1855,7 @@ function openReport(from){
       return;
     }
     setTypeface(doc);
+    installBackLink(doc,'report');
     const leave=page=>{
       if(reportOverlay!==active||active.returning)return;
       if(page!=='works'||reduce.matches||!child.unfoldReport||!child.Element.prototype.animate){

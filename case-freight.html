@@ -447,7 +447,7 @@ function activate(id){
  const wasDash=selected==='dashboard';
  choose(id);
  const board=document.querySelector('.board');
- const top=board.getBoundingClientRect().top;
+ const top=board.getBoundingClientRect().top-(document.querySelector('header.back-bar')?.offsetHeight||0);
  if(id==='dashboard'||wasDash||matchMedia('(max-width:980px)').matches){
   if(id==='dashboard')window.scrollTo({top:0,behavior:'instant'});
   else if(top>30||top<-30)window.scrollBy({top:top-8,behavior:wasDash||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
