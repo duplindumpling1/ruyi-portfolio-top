@@ -836,7 +836,7 @@ const D=JSON.parse(document.getElementById('report-data').textContent);
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=v=>esc(v).replace(/\n/g,'<br>');
-const a=(path,alt='',klass='')=>path?`<img class="${klass}" src="${esc(path)}" alt="${esc(alt)}" decoding="async" ${path===D.assets.scene_images.contact?'fetchpriority="high"':'loading="lazy"'}>`:'';
+const a=(path,alt='',klass='')=>path?`<img class="${klass}" data-photo="${esc(path)}" alt="${esc(alt)}" decoding="async" ${path===D.assets.scene_images.contact?'fetchpriority="high"':'loading="lazy"'}>`:'';
 const two=n=>String(n).padStart(2,'0');
 const folio=n=>`<nav class="folio" aria-label="第${n}页翻页">
 <button type="button" data-leaf="${n-2}" aria-label="上一页"${n===1?' disabled':''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg></button>
@@ -1300,7 +1300,7 @@ function harborArt(height){
  }
  put('<g aria-hidden="true">');
  rect(0,0,390,H,url('sky'));
- put('<image class="p8-harbor" x="0" y="'+top+'" width="390" height="390" preserveAspectRatio="xMidYMid meet" xlink:href="'+D.assets.portal_bg+'"/>');
+ put('<image class="p8-harbor" x="0" y="'+top+'" width="390" height="390" preserveAspectRatio="xMidYMid meet" data-portal="'+D.assets.portal_bg+'"/>');
  rect(0,top-1,390,13,url('fadeTop'));rect(0,end-51,390,52,url('fadeBase'));
  const hoof=top+336,size=275,actorX=195-.525*size,actorY=hoof-.94*size;
  put('<g class="p8-contact">');
@@ -1343,6 +1343,7 @@ function fitHarbor(H){
  if(!panel)return;
  const drawing=harborArt(H);
  panel.innerHTML=drawing.svg;
+ if(portalRoot && (all[current+1]?.contains(portalRoot) || all[current]?.contains(portalRoot)))primeChapter(portalRoot);
  const frame=panel.parentElement;
  frame.style.setProperty('--gate-y',drawing.scenePct+'%');
  frame.style.setProperty('--paper-width',(230*390/drawing.H)+'mm');
@@ -1579,12 +1580,20 @@ const actualPage=()=>{
  return 0;
 };
 const nameForIndex=i=>all[i].dataset.page;
+function primeChapter(pane){
+ if(!pane)return;
+ for(const pic of pane.querySelectorAll('img[data-photo]')){
+  pic.loading='eager';pic.src=pic.dataset.photo;pic.removeAttribute('data-photo');
+ }
+ for(const node of pane.querySelectorAll('image[data-portal]')){
+  node.setAttribute('href',node.dataset.portal);node.removeAttribute('data-portal');
+ }
+}
 function activate(i,{write=true,force=false}={}){
  if(!force&&started&&i===current)return;
  current=i;started=true;
- for(const pane of all.slice(i,i+2)){
-  for(const pic of pane.querySelectorAll('img[loading="lazy"]'))pic.loading='eager';
- }
+ primeChapter(all[i]);
+ if(document.readyState==='complete')primeChapter(all[i+1]);
  const p=all[i],k=p.dataset.page;
  const focused=document.activeElement?.closest('.page');
  all.forEach((item,n)=>{
@@ -1687,13 +1696,14 @@ deck.addEventListener('wheel',e=>{
 prefs.addEventListener?.('change',play);document.addEventListener('visibilitychange',play);
 const fromHash=()=>all.findIndex(p=>p.dataset.page===location.hash.slice(1));
 window.addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)go(i,{ease:false})});
-window.addEventListener('beforeprint',()=>{epoch++;settle();document.body.classList.add('motion-off')});
+window.addEventListener('beforeprint',()=>{epoch++;settle();all.forEach(primeChapter);document.body.classList.add('motion-off')});
 window.addEventListener('afterprint',()=>{lastH=0;fitPages(true);play()});
 $$('img').forEach(im=>im.addEventListener('error',()=>{im.hidden=true;im.dataset.loadError='true'}));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 fitPages(true);
 const initial=clampPage(fromHash());
 deck.scrollTop=edge(initial);
+window.addEventListener('load',()=>primeChapter(all[current+1]),{once:true});
 activate(initial);
 document.fonts.ready.then(()=>{
  if(current===initial&&Math.abs(deck.scrollTop-edge(initial))<32)deck.scrollTop=edge(initial);
