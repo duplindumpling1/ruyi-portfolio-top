@@ -3652,6 +3652,7 @@ document.addEventListener('keydown',e=>{
 // The desk miniature and the simulator share the same mesh and screen profiles.
 // A separate scene leaves the current station, camera, tour and ore settings intact.
 let screeningInTransit=false;
+const portfolioFrame=window.frameElement;
 function createSortingStudy(canvas) {
  const unit=buildMachine(true);
  const scene=unit.scene;
@@ -3769,7 +3770,7 @@ localise();resize();pinList();new ResizeObserver(resize).observe(view);
 let lastTick=performance.now(),clock=1.86;
 function animate(now){
  requestAnimationFrame(animate);
- if((document.hidden||screeningInTransit)&&$('loading').hidden){lastTick=now;return}
+ if((document.hidden||screeningInTransit||portfolioFrame?.hasAttribute('data-crossfade'))&&$('loading').hidden){lastTick=now;return}
  const dt=Math.min(.25,(now-lastTick)/1000);
  if(dt<(renderer.isSoft?(dirty?.032:.072):.016))return;
  lastTick=now;if(!dirty&&!moving&&!touring)return;

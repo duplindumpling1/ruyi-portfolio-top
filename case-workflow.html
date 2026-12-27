@@ -1018,7 +1018,7 @@ window.unfoldReport=function(start,onLanding){
  // Mirror the entire timeline, including each stagger and the hold at either end.
  const duration=3360;
  const play=(element,frames,ms,delay=0,ease=easing)=>{
-  const pace=returning ? .16 : .215;
+  const pace=returning ? .58 : .6075;
   const a=element.animate(frames,{duration:ms*pace,delay:(returning?duration-ms-delay:delay)*pace,
    direction:returning?'reverse':'normal',easing:ease,fill:'both'});
   animations.push(a);return a;
