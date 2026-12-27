@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f7f8">
+<title>02 · 生产及货代管理系统｜Ruyi Zang 作品集</title>
+<style>
+:root{--ink:#19384b;--mid:#4c6372;--teal:#096d69;--mint:#dff3ef;--line:#d6e0e4;--orange:#a85520;--sky:#f1f7fa;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#f3f7f8;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{background:radial-gradient(65% 40% at 83% 8%,#dfecef80,transparent),linear-gradient(176deg,#f7fafb,#eef3f5);min-height:100vh}
+a,button,select{color:inherit;font:inherit;touch-action:manipulation}
+button,a{cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d6793d;outline-offset:4px}
+a:hover{text-decoration:underline;text-underline-offset:.35em}
+svg{display:block}b,strong,h2,h3{font-weight:700}
+.wrap{width:min(91%,1370px);margin:auto;padding-bottom:32px}
+.top,.brand,.top nav,.hero,.cap,.sheet-head,.status,.barhead,.level,.val,.formula,.trail,footer{display:flex;align-items:center}
+.top,.top nav,.hero,.cap,.sheet-head,.barhead,.level,.val,.formula,footer{justify-content:space-between}
+.top{height:70px;border-bottom:1px solid #cbd6db}
+.brand{gap:12px;font-weight:700;letter-spacing:.04em}
+.brand svg{width:31px}.brand i{font-style:normal;color:#9bb1ba}
+.top nav{gap:clamp(24px,3vw,50px);font-size:15px}
+.hero{gap:3%;padding:26px 0}
+.lead{width:58%}
+h1{font-size:clamp(36px,3.7vw,59px);letter-spacing:-.035em;line-height:1.25}
+
+.lead p{max-width:40em;margin-top:19px;color:#405967;font-size:clamp(16px,1.23vw,19px);line-height:1.84}
+.drawing{width:39%;color:#305368}
+.board{display:grid;grid-template-columns:minmax(226px,21%) minmax(0,1fr);border:1px solid #c8d7dd;border-radius:16px;background:white;box-shadow:0 10px 32px #1b344909;overflow:hidden}
+.flow{padding:21px clamp(16px,1.6vw,28px) 25px;border-right:1px solid var(--line);background:#f8fbfc}
+.cap{gap:12px;margin-bottom:18px}.cap h2,.sheet-head h2{font-size:19px;line-height:1.38}
+.cap span,.sheet-head span{font-size:13px;color:var(--mid)}
+.route{width:100%;max-width:264px;margin:auto}
+.stop,.branch button{position:relative;background:white;border-radius:7px;border:1px solid #c0d0d9;color:#314e60;font-size:15px;font-weight:600}
+.stop{display:flex;width:100%;align-items:center;gap:12px;justify-content:flex-start;padding:0 10%;height:40px}
+.stop svg{width:19px;height:19px;stroke-width:1.65;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.pipe{height:16px;position:relative;display:block}
+.pipe:before,.pipe:after{position:absolute;content:"";left:50%;transform:translateX(-50%)}
+.pipe:before{width:1.5px;top:0;bottom:3px;background:#8ba7b0}
+.pipe:after{bottom:1px;border-top:5px solid #8ba7b0;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+.branch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.duo{grid-template-columns:repeat(2,1fr)}
+.branch button{height:37px;font-size:14px;padding:0;white-space:nowrap}
+.fork{display:block;width:100%;height:21px;stroke:#8ba7b0;fill:none;stroke-width:1.4}
+.fork path{vector-effect:non-scaling-stroke}
+.route button:hover{background:#edf6f6;border-color:#589a96}
+.route button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:inset 4px 0 #64c7b4}
+.sheet{padding:20px clamp(20px,2.15vw,40px) 25px;min-width:0}
+.sheet-head{gap:10px;flex-wrap:wrap}
+.sheet-head span{display:flex;align-items:center;gap:6px}.sheet-head span:before{content:"";display:block;width:7px;height:7px;border:1px solid #17847a;background:var(--mint);border-radius:50%}
+.note{font-size:16px;line-height:1.7;margin:9px 0 17px;color:#455f70;min-height:3.4em}
+.note b{color:var(--teal)}
+.ship{background:var(--ink);color:white;border-bottom:3px solid #55a9a5;border-radius:10px 10px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,25%);align-items:center;padding:17px 22px;gap:14px}
+.status{gap:12px}.status h3{font-size:clamp(21px,1.75vw,30px)}
+.status span{font-size:13px;border:1px solid #84ccbf66;background:#7dc4bb15;color:#a8e6d6;padding:2px 7px;border-radius:4px}
+.facts{font-size:14px;margin-top:9px;display:flex;flex-wrap:wrap;gap:5px 18px;color:#c8dce5}.facts b{font-weight:500;color:#fff;margin-left:5px}
+.gauge{border-left:1px solid #ffffff45;padding:3px 0 4px 20px}.level{gap:6px;color:#c1dbe4;font-size:13px;align-items:baseline}
+.level b{font-size:24px;color:white}
+.track{height:6px;background:#3c596b;border-radius:5px;margin-top:7px;overflow:hidden}.track i{display:block;height:100%;background:#7cd2c7;border-radius:5px}
+.paper{border:1px solid #d7e1e6;border-top:0;border-radius:0 0 10px 10px;overflow:hidden}
+.line{display:grid;grid-template-columns:1.03fr repeat(4,1fr);align-items:center;padding:15px 11px}
+.line+.line{border-top:1px solid #dee7eb}
+.line h3,.barhead h3,.flow h3,.val h3{font-size:15px}
+.line h3{padding-left:7px}
+.line h3 small{display:block;font-weight:400;font-size:12px;color:#617784;margin-top:3px}
+.line dl{border-left:1px solid #dee7eb;padding-left:clamp(10px,1.15vw,21px)}
+dt{font-size:13px;color:var(--mid);line-height:1.5}
+dd{margin-top:3px;font-size:clamp(18px,1.48vw,25px);font-weight:700;line-height:1.25}
+.hl dd,.ok{color:var(--teal)}.todo{color:var(--orange)}
+.meta{display:flex;align-items:center;gap:9px 23px;font-size:14px;color:var(--mid);padding:12px 17px;background:#f6f9fa;flex-wrap:wrap;border-top:1px solid #dee7eb}
+.meta b{color:var(--ink)}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 0}
+.gridbox,.ticket,.dispatch{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.barhead{gap:12px;padding:11px 15px;background:#f5f8fa}
+.barhead small,.val small,.gridbox small{font-size:13px;color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;border-top:1px solid #e2e9ec;padding:9px 14px;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mid);font-weight:500}
+td:last-child{font-weight:600}
+.focus,.marked{background:#eaf7f4}
+td strong{font-weight:600}
+.marked{box-shadow:inset 3px 0 #2d9c8e}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:10px;padding:17px 22px}
+.summary dl{flex:1;padding-left:18px;border-left:1px solid #ffffff42}
+.summary dl:first-child{padding:0;border:0}
+.summary dt{color:#c6dce6}.summary dd{color:white}.summary .hl dd{color:#89e5d7}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.ticket{padding:14px}
+.ticket .barhead{background:none;padding:0;gap:4px}
+.tag{padding:3px 7px;border-radius:4px;font-size:13px;color:var(--orange);background:#fff1df;white-space:nowrap}
+.tag.done{background:#d7f4e7;color:#076b50;font-weight:700}
+.ticket p{color:#536976;font-size:13px;line-height:1.5;margin-top:8px}
+.trail{gap:6px;font-size:15px;justify-content:space-between;font-weight:650;padding:15px 0 10px}
+.trail i{height:1px;background:#80aaa8;flex:1;position:relative;margin:0 4px}
+.trail i:after{content:"";position:absolute;right:-1px;top:-3px;border-left:5px solid #80aaa8;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.val{font-size:14px;padding:6px 0;color:#4c6576}
+.val strong{font-size:16px;color:var(--ink)}
+.rest{border-top:1px dashed #ccdadf;margin-top:6px;padding:11px 0 0}
+.rest strong{font-size:19px;color:var(--teal)}
+.footnote{line-height:1.7;font-size:14px;color:#526b78;margin-top:15px;padding-left:2px}
+.dispatch{margin-top:15px}
+.dispatch td,.dispatch th{padding:11px 14px}
+.dispatch tr:last-child td{background:#f5f8fa;font-weight:700}
+.formula{gap:12px;padding:13px 17px;margin-top:15px;border-radius:7px;background:#eaf6f3;flex-wrap:wrap;color:#24665f;font-size:15px;line-height:1.6}
+.formula strong{font-size:18px}
+footer{padding:20px 0;font-size:14px;color:var(--mid);gap:20px;line-height:1.7}
+footer a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1160px){.wrap{width:94%}.board{grid-template-columns:205px minmax(0,1fr)}.flow{padding:18px 13px}.stop{padding:0 12px}.sheet{padding:18px 16px}.line{grid-template-columns:1.15fr repeat(4,1fr);padding:15px 5px}.line h3{font-size:14px}.tickets{gap:9px}.ticket{padding:12px}.ship{padding:14px}.facts{gap:5px 12px}.cap{gap:4px}.cap h2{font-size:17px}.cap span{font-size:12px}.barhead{padding:10px 12px}.dual{gap:12px}td,th{padding:9px 10px}.trail{font-size:14px}}
+@media(max-width:980px){
+ .board{display:block}.flow{border-right:0;border-bottom:1px solid var(--line);padding:17px 19px}
+ .cap{margin-bottom:12px}.route{max-width:none;display:grid;grid-template-columns:1.15fr 1.25fr 1.15fr 1.35fr 1fr 1fr;position:relative;gap:10px}
+ .route:before{content:"";height:1px;position:absolute;top:50%;left:1%;right:1%;background:#88a6ad}
+ .pipe,.fork{display:none}.stop{justify-content:center;height:42px;gap:6px;font-size:14px;padding:0 6px;align-self:center}
+ .stop svg{display:none}.branch{display:grid;grid-template-columns:1fr;position:relative;gap:3px}
+ .branch button{height:30px;font-size:13px}.route{grid-template-columns:repeat(8,1fr)}
+ .branch:before{content:"";position:absolute;left:-5px;right:-5px;border:1px solid #88a6ad;top:15px;bottom:15px}
+ .summary{padding:15px}.summary dl{padding-left:12px}.hero{padding:26px 0}.lead{width:66%}.drawing{width:32%}.lead p{font-size:16px;margin-top:14px}
+}
+@media(max-width:760px){
+ .wrap{width:92%}.top{height:59px}.brand{gap:7px;font-size:14px}.brand svg{width:25px}.top nav{gap:17px;font-size:14px}
+ .hero{padding:26px 0 21px;display:block;position:relative}.lead{width:100%}h1{font-size:clamp(26px,6.6vw,39px)}
+ .lead p{font-size:15px;line-height:1.75;margin-top:15px}.drawing{width:min(80%,315px);margin:9px auto 0}
+ .board{border-radius:12px}.flow{padding:14px}.route{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+ .route:before{top:19px}.route:after{content:"";height:1px;position:absolute;top:calc(50% + 24px);left:1%;right:1%;background:#88a6ad}
+ .route .stop,.route .branch{z-index:1}.stop{height:38px;font-size:13px;line-height:1.2;padding:0 2px}.branch button{height:25px;font-size:12px}
+ .branch:before{top:12px;bottom:12px}.sheet{padding:17px 14px}.sheet-head h2{font-size:17px}
+ .note{font-size:15px;line-height:1.65;min-height:0;margin-bottom:13px}
+ .ship{grid-template-columns:1fr;gap:11px;padding:14px}.facts{font-size:13px;gap:5px 14px}
+ .gauge{border:0;border-top:1px solid #ffffff30;padding:8px 0 0}.level b{font-size:18px}
+ .line{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px;padding:13px}
+ .line h3{grid-column:1/-1;padding:0;font-size:15px}.line h3 small{display:inline;margin-left:4px}
+ .line dl{padding-left:0;border:0}.line dl:nth-child(odd){border-left:1px solid #dee7eb;padding-left:13px}
+ .meta{padding:12px;gap:7px 14px;font-size:13px}.meta b{flex-basis:100%}
+ .dual,.tickets{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ .summary{display:grid;grid-template-columns:1fr 1fr;padding:14px;gap:14px 4px}
+ .summary dl:nth-child(odd){border:0;padding:0}.summary dt{font-size:13px}
+ .dispatch td,.dispatch th{padding:9px 8px;font-size:13px}.dispatch td:nth-child(2),.dispatch th:nth-child(2){display:none}
+ .formula{padding:12px;gap:4px;font-size:14px}.formula strong{font-size:16px}
+ .ticket{padding:15px}.ticket p{font-size:14px}.trail{font-size:16px}.val{padding:5px 0}
+ footer{font-size:13px}
+}
+@media(max-width:480px){.top nav [data-profile]{display:inline-flex}.cap{margin-bottom:10px}.route{gap:9px 6px}.flow{padding:13px 11px}.sheet-head span{font-size:12px}.sheet{padding:16px 10px}.sheet-head h2{font-size:16px}.barhead small{font-size:12px}.dispatch .barhead{flex-wrap:wrap;gap:5px}}
+@media(max-width:370px){.stop{font-size:12px}.sheet-head span{font-size:11px}.sheet-head{gap:4px}.note{font-size:14px}.summary{padding:10px}.dispatch td,.dispatch th{padding-inline:4px}.tag{font-size:12px}.sheet-head span:before{display:none}}
+</style>
+<style>.edition{display:flex;align-items:center;gap:16px;margin:21px 0 0;justify-content:space-between}.edition nav{display:flex;align-items:center;padding:4px;gap:3px;border-radius:12px;background:#e1eaed}.edition nav a{display:flex;align-items:center;gap:7px;color:#4f6877;line-height:1.4;font-size:14px;border-radius:9px;min-height:36px;padding:7px 16px;font-weight:500}.edition nav a[aria-current]{background:#19384b;color:white;box-shadow:0 2px 5px #12334924}.edition nav a:hover:not([aria-current]){background:#f9fcfc;color:#19384b}.edition nav svg{width:18px;height:18px}
+@media(max-width:640px){.edition{margin-top:14px;gap:5px}.edition nav a{font-size:12px;padding:6px 9px;min-height:32px}.edition nav svg{display:none}.edition nav{gap:1px;padding:3px}.hero{padding-top:18px}}
+@media(max-width:360px){.edition nav a{font-size:11.5px;padding:6px}.edition nav{padding:2px}}</style><style>@media(max-width:400px){.top nav{font-size:12px;gap:13px}.brand{font-size:13px;gap:5px}}</style><style>
+.route button,.dtabs button,.dash button,.to-panel{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.route button[data-node=dashboard]:not([aria-pressed=true]),.to-panel{border-color:#65a9a0;background:#e4f6f3;color:#076761}
+.to-panel{display:inline-flex;align-items:center;gap:14px;padding:7px 14px;border-radius:8px;border:1px solid #88c0b9;margin-top:14px;font-size:14px;font-weight:700}
+.to-panel:hover,.route button[data-node=dashboard]:hover{box-shadow:0 2px 9px #145b5122}
+.is-panel .hero{display:none}.is-panel .board{margin-top:20px;overflow:clip}
+.is-panel .note{min-height:0;margin:7px 0 14px;font-size:14px}
+.sheet-head h2{scroll-margin-top:12px}
+.dash{font-size:14px;line-height:1.55;--t:#10847c;--l:#acc7d3}
+.dtools,.dtools>div,.dheading,.dtabs,.dlegend,.dsub,.dinfo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dtools,.dheading{justify-content:space-between}.dtools{font-size:13px;color:var(--mid);margin-bottom:14px;row-gap:10px}.dtools>div{gap:7px}.dtools b{color:var(--ink);font-size:16px}
+.dtools button,.dtools select,[data-full-fees]{border-radius:7px;min-height:34px;padding:6px 10px;background:#fff;color:var(--ink);font-size:13px;border:1px solid #cadbe1}
+.dtools button,[data-full-fees]{background:var(--mint);color:#09635e;border-color:transparent;font-weight:600}
+[data-full-fees]{color:white;background:#126d6b}
+.dtools button:hover,[data-full-fees]:hover{background:#164452;color:white}
+.dkpis,.dblocks,.dfields{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dkpis>div{padding:14px 14px 13px;background:#eff5f8;border-radius:10px}
+.dkpis>div:first-child{background:#19384b;color:#fff;position:relative;overflow:hidden}
+.dkpis>div:first-child::before{content:"";position:absolute;width:75px;height:75px;top:-47px;right:-21px;border-radius:50%;border:1px solid #addbef44;box-shadow:0 0 0 8px #addbef12,0 0 0 18px #addbef0d}
+.dkpis strong{display:block;font-size:clamp(18px,1.72vw,25px);letter-spacing:-.03em;line-height:1.55;white-space:nowrap}
+.dkpis small{display:block;color:var(--teal);font-size:12px;margin-top:2px}
+.dkpis>div:first-child small{color:#95e1d6}
+.dsub{gap:5px 22px;color:var(--mid);font-size:13px;margin:11px 0 17px}
+.dsub b{color:var(--ink);margin-left:4px}
+.dblocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dcard{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;min-width:0}
+.dheading{gap:6px;min-height:34px}.dheading h3{font-size:16px}.dheading small,.dlegend,.dexplain,.dinfo,.detailnotes{color:var(--mid);font-size:13px}
+.dtabs{gap:1px;border-radius:7px;background:#eef3f6;padding:3px}
+.dtabs button{font-size:12px;border-radius:5px;padding:4px 8px;color:var(--mid)}
+.dtabs button[aria-pressed=true]{color:var(--teal);font-weight:700;background:white;box-shadow:0 1px 4px #15364716}
+.dlegend{margin-top:15px;gap:14px;font-size:12px}.dlegend span:before{content:'';display:inline-block;height:9px;width:9px;border-radius:2px;background:var(--t);margin-right:5px}.dlegend span+span:before{background:var(--l)}.dlegend small{font-size:12px;margin-left:auto}
+.dplot{display:flex;flex:1;margin:12px 0;background:repeating-linear-gradient(to top,transparent,transparent calc(25% - 1px),#e3ebef calc(25% - 1px),#e3ebef 25%) 0 0 / 100% calc(100% - 24px) no-repeat}
+.dplot button{flex:1;border-radius:5px;font-size:12px;color:#495f70;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dplot button span{width:100%;display:flex;align-items:end;justify-content:center;gap:2px;min-height:128px;flex:1;border-bottom:1px solid #c3d5dd}
+.dplot i{display:block;width:min(30%,14px);background:var(--t);border-radius:3px 3px 0 0;transform-origin:bottom}.dplot i+i{background:var(--l)}
+.dplot button[aria-pressed=true],.dranks button[aria-pressed=true],.dranks button:hover,.dplot button:hover{background:#e8f5f3;color:#065b59}
+.dranks{margin:10px 0;display:grid;flex:1;gap:3px}.dranks button{padding:0 6px;min-height:36px;display:grid;grid-template-columns:3.3em 1fr 7.1em 3.4em;gap:7px;align-items:center;font-size:13px;border-radius:6px;text-align:right}.dranks button span:first-child{text-align:left}
+.dtrack{height:7px;background:#e3edf0;border-radius:6px}
+.dtrack i{display:block;background:#318e88;height:100%;border-radius:6px;transform-origin:left}
+.dinfo{background:#f4f8fa;padding:10px 12px;align-items:flex-start;flex-direction:column;gap:3px;border-radius:8px;font-size:12px}.dinfo b{color:var(--ink);font-size:14px}
+.detailnotes{margin:8px 0 12px}.dash summary{cursor:pointer;min-height:34px;padding:8px 0;color:var(--teal)}
+.detailnotes p{margin:6px 0}.detailnotes table{width:100%}.detailnotes td,.detailnotes th{padding:7px 10px;font-size:13px}.detailnotes td:first-child,.detailnotes th:first-child{text-align:left}
+#df{background:linear-gradient(118deg,#f5faf9,#eff6f9);border-color:#cee2e4;scroll-margin-bottom:24px}
+.dfields{grid-template-columns:1fr .8fr 1fr 1.2fr;font-size:13px;color:var(--mid);margin:13px 0}
+.dfields input{display:block;min-width:0;width:100%;margin-top:6px;font:inherit;font-size:15px;border:1px solid #c5d6dc;border-radius:6px;background:white;color:var(--ink);height:39px;padding:6px 9px}
+.dfields input:focus{outline:2px solid #68aaa6}.dfields input[aria-invalid=true]{border-color:#b95530}.dfields output{display:block;line-height:1.45;font-weight:700;font-size:20px;color:var(--teal);padding-top:8px;overflow-wrap:anywhere}
+.dexplain button{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+@media(min-width:981px){.is-panel .flow{position:sticky;align-self:start;top:0}.is-panel .board{background:#f8fbfc}.is-panel .flow{border-right:0}.is-panel .sheet{background:white;border-left:1px solid var(--line)}}
+@media(max-width:1140px){.dkpis,.dblocks{gap:9px}.dcard,.dkpis>div{padding:12px}.dtabs button{padding:4px 6px}}
+@media(max-width:800px){.dblocks{grid-template-columns:1fr}.dkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dfields{grid-template-columns:1fr 1fr}.is-panel .board{margin-top:15px}.dtools>div{gap:5px}.dtools select,.dtools button{font-size:12px;padding:5px 6px}.dheading h3{font-size:15px}.dlegend{gap:8px}.dsub{gap:4px 12px;font-size:12px}.dsub b{margin-left:1px}.dinfo span{line-height:1.75}.dcard{padding:12px}.dranks button{padding-inline:4px;gap:3px;font-size:12px}.dkpis small{font-size:12px}.dkpis strong{font-size:clamp(16px,4.7vw,22px)}.dfields output{font-size:17px}.dfields input{font-size:16px}.dfields{column-gap:8px}}
+@media(max-width:380px){.dcard{padding:10px 8px}.dlegend small{display:none}.dkpis>div{padding:10px 8px}.dkpis{gap:6px}.dtools select,.dtools button{padding:4px 3px}.dtabs button{padding:5px}.dfields{font-size:12px}.detailnotes th,.detailnotes td{font-size:12px;padding:6px 3px}}
+@media(prefers-reduced-motion:no-preference){
+ .dplot i,.track i,.dtrack i{animation:growbar .43s cubic-bezier(.16,.72,.28,1)}.track i,.dtrack i{animation-name:growline;transform-origin:left}.dinfo,.dkpis strong{animation:reveal .2s ease-out}
+ @keyframes growbar{from{transform:scaleY(.1)}}@keyframes growline{from{transform:scaleX(.15)}}@keyframes reveal{from{opacity:.2;translate:0 4px}}
+ .dash:has(.dplot :focus) .dplot i,.dash:has(.dranks :focus) .dtrack i{animation:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style><script>
+if(self===top&&location.protocol!=='file:')location.replace('./'+location.search+'#a/'+(location.hash.endsWith('/dashboard')?'dashboard':'freight'));
+</script></head>
+<body>
+<div class="wrap" id="top">
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true"><path fill="currentColor" d="M1 27V4a2 2 0 012-2h10l3 4h16v3H8a3 3 0 00-3 2L1 27Z M8 12h27l-5 16H3Z"/><path stroke="#fff" stroke-width="1.5" d="M11 16h13"/></svg>作品档案 <i>/</i> 02</div>
+ <nav aria-label="作品集导航"><a href="#a/file/freight" data-profile>项目介绍</a><a href="#a/works" class="desk-return">返回桌面</a></nav>
+</header>
+<div class="edition"><nav aria-label="切换展示端"><a data-panel-choice="freight" href="#a/freight" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v4m-5 0h10"/></svg>网页端 · 货代管理</a><a data-panel-choice="production" title="操作导览与流程示例" aria-description="操作导览与流程示例" href="#a/production" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>APP 端 · 生产管理</a></nav></div>
+<main>
+<section class="hero">
+ <div class="lead">
+ <h1>生产及货代管理系统</h1>
+ <p>放货单、货权流向和实提记录按航次归集，内勤可从库存余额追溯到每笔发运。</p><button class="to-panel" id="visit">查看数据面板 <span aria-hidden="true">↗</span></button>
+ </div>
+ <svg class="drawing" viewBox="0 0 500 192" fill="none" role="img" aria-label="港口散货轮侧视线稿">
+ <defs>
+ <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#548198" stroke-width=".65" opacity=".32"/></pattern>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#4c8590" stroke-width="1.4" d="M1 0v6"/></pattern>
+ <g id="h"><path d="M0 122v-8h47v8" fill="#bbd7dc"/><path d="M2 118h42m-40 0v4m9-4v4m10-4v4m10-4v4m10-4v4M-1 114h49"/></g>
+ <g id="derrick"><path d="M0 122V94h5v28M-2 94v-6h7l4 6Zm6-6 34-21 4 2-33 25M5 88l-1-9h2l32-12m2 3v27m-2 0v3q3 3 4-1"/></g>
+ </defs>
+ <rect x="13" y="15" width="473" height="156" fill="url(#mesh)"/>
+ <circle cx="384" cy="71" r="41" fill="#b5dcd9" opacity=".5"/>
+ <g stroke="#54879b" stroke-width=".95" opacity=".56"><path d="M16 27h468M16 171h468M33 7v177M466 7v177" stroke-dasharray="3 3"/>
+ <path d="M18 171h25m414 0h23M26 27h15m417 0h14M385 85v36m6-36v36m-28-36h56m-18 0-15-51-12 51m-30-32h86l13 6h-99zm0 0 42-19 44 19m-82 6v39m6-39v39m-10 0h14v5h-14zm54-18 16 36m-40-39-12 37m33-59h29v12h-29z"/></g>
+ <g stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M57 116v-17h14v17m-13-17-4-24h12l6 24M51 79h20m-25 22h31m-15-4v-7m13 26V72h39v44m-45-7h53v7H69m0-17h50m-50-9h50m-50-9h50M67 71l-2-10h55l-3 10zm3-10v-5h34v5m-12-5V31m-10 8h22m-22 9h26m-29 8 13-25 17 30M78 51v-8m40 73V99h11v19"/>
+ <path stroke-width="3.5" stroke-dasharray="5 3" d="M70 66h45M81 77h31m-31 9h31m-31 9h31m-31 9h31"/>
+ <use href="#h" x="140"/><use href="#h" x="196"/><use href="#h" x="252"/><use href="#h" x="308"/><use href="#h" x="364"/>
+ <use href="#derrick" x="190"/><use href="#derrick" x="246"/><use href="#derrick" x="302"/><use href="#derrick" x="358"/>
+ <path d="M424 113V69m-7 11h15m-15 33 7-38 18 38M30 113h104v9h280v-9h56l-14 18-5 14 5 6-6 5H75l-15-11-14-3z" fill="#f7fbfb"/>
+ <path d="M46 142h406l-1 3 5 6-6 5H75l-15-11Z" fill="url(#hatch)"/>
+ <path d="M37 123h97m280 0h48M95 134h250m-319 22h452M32 151h24m-15 11h89m14 0h20m136 0h44m53 0h37"/>
+ <path d="M42 118h73m311 0h21" stroke-dasharray="2.5 5" stroke-width="3"/>
+ <circle cx="445" cy="128" r="2.5"/>
+ </g></svg>
+</section>
+<section class="board" aria-label="货代业务流程与原型展示">
+ <div class="flow"><div class="cap"><h2>货代工作流程</h2><span>点选节点</span></div><div class="route" id="route" role="group" aria-label="按流程查看对应界面"></div></div>
+ <div class="sheet"><div class="sheet-head"><h2 id="title"></h2><span>模拟数据 · 单位为吨</span></div><p id="note" class="note" aria-live="polite"></p><div id="view"></div></div>
+</section>
+</main>
+<footer><span>02　/　货代模块交互原型</span><a href="#top" id="backTop">回到顶部</a></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id);
+const stops=[
+ ['ship','新建船舶','M3 13l9-4 9 4-3 6-6 2-6-2zM6 11V5h12v6M12 3v2m0 5v9'],
+ ['yard','货种垛位','M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5'],
+ ['issue','分批放货','M6 3h12v18H6zM9 7h6m-6 4h6m-6 4h3'],
+ ['chain','货权分配','M9 14l6-5M7 9l2-3c5-6 12 1 7 6l-1 1M9 11l-2 2c-6 6 2 12 7 6l2-3'],
+ ['plan','提货计划','M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5'],
+ ['audit','核对库存','M20 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-3 6 5 5M8 10l3 3 5-5']
+];
+const tickets=[
+ ['甲','原矿','北区 01','火车',25000,0,25000,25000],
+ ['乙','筛后块','北区 02','汽运',40000,6000,34000,55000],
+ ['丙','筛后粉','西区 07','转水',15000,0,13000,20000]
+].map(([who,ore,slot,mode,first,extra,taken,weight])=>({who,ore,slot,mode,first,extra,taken,weight,sent:first+extra,left:first+extra-taken}));
+const sum=k=>tickets.reduce((a,t)=>a+t[k],0);
+const bill=100000,inspection=99800,picked=sum('taken'),issued=sum('sent'),left=sum('left');
+const fmt=n=>n.toLocaleString('en-US');
+const step=([id,name,path])=>'<button class="stop" data-node="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</button>';
+const pipe='<i class="pipe" aria-hidden="true"></i>';
+const fork=(two=false,reverse=false)=>'<svg class="fork" viewBox="0 0 100 21" preserveAspectRatio="none" aria-hidden="true"><path '+(reverse?'transform="translate(0 21) scale(1 -1)"':'')+' d="M50 0V10M'+(two?'24 21V10H76V21':'16 21V10H84V21M50 10V21')+'"/></svg>';
+const branch=(items,two=false)=>'<div class="branch'+(two?' duo':'')+'">'+items.map(([id,name])=>'<button data-node="'+id+'">'+name+'</button>').join('')+'</div>';
+by('route').innerHTML=stops.slice(0,5).map(step).join(pipe)+fork()+branch(tickets.map((t,i)=>['mode'+i,t.mode]))+fork(false,true)+step(stops[5])+pipe+step(['dashboard','数据面板','M3 3v18h18M7 16v-4m5 4V6m5 10V9']);
+const notes={
+ ship:[0,'以航次为单位建立档案，录入船名、港口、客户和提单数。整船已提 <b>72,000 吨</b>，相当于提单数的 72%。'],
+ yard:[0,'在同一航次下分别记录原矿、筛后块和筛后粉的垛位。按货种查看已提数量，就能定位余货存放在哪个堆区。'],
+ issue:[1,'买方乙首次放货 40,000 吨，追加 6,000 吨，两笔计入同一张出库单。只有该货种最新一笔放货可标记为清底。'],
+ chain:[1,'从出库单收货人追溯到最终收货人。逐条核对分配量和已提量，终端甲已提完，<b>终端乙还可提 12,000 吨，终端丙还可提 2,000 吨。</b>'],
+ plan:[2,'把已分配的数量拆成提货计划，再按运输方式登记实际提货。示例中 86,000 吨已全部排入计划，尚有 14,000 吨待提。'],
+ audit:[2,'本航次没有合垛。提单库存 28,000 吨和商检库存 27,800 吨相差 200 吨，差额来自两种计量口径。提单库存中，已放未提和未放货各占 14,000 吨。'],
+ dashboard:[3,'操作量按商检量统计，涨吨只计已清底航次的正差。选择港口或季度可查看同期表现。']
+};
+tickets.forEach((t,i)=>{notes['mode'+i]=[2,'买方'+t.who+'以'+t.mode+'提取'+t.ore+'。计划 '+fmt(t.sent)+' 吨，累计已提 <b>'+fmt(t.taken)+' 吨</b>，'+(t.left?'还需安排 '+fmt(t.left)+' 吨。':'本笔已提完。')]});
+const figure=(name,num,highlight=false)=>'<dl'+(highlight?' class="hl"':'')+'><dt>'+name+'</dt><dd>'+fmt(num)+'</dd></dl>';
+const grid=(title,subtitle,headers,rows,style='')=>'<section class="gridbox '+style+'"><div class="barhead"><h3>'+title+'</h3><small>'+subtitle+'</small></div><table><thead><tr>'+headers.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></section>';
+const row=(arr,focus=false)=>'<tr'+(focus?' class="marked"':'')+'>'+arr.map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+function overview(id){
+ const progress=picked/bill*100;
+ return '<div class="ship"><div><div class="status"><h3>示例 01 轮</h3><span>进行中</span></div><div class="facts"><span>港口<b>甲港</b></span><span>客户<b>货主 A</b></span><span>到港<b>06 月 01 日</b></span><span>在港<b>8 天</b></span></div></div><div class="gauge"><div class="level">整船发运进度<b>'+progress+'%</b></div><div class="track"><i style="width:'+progress+'%"></i></div></div></div>'+
+ '<div class="paper"><div class="line"><h3>整船收发数量</h3>'+figure('提单数',bill)+figure('商检数',inspection)+figure('出库单合计',issued)+figure('实际已提',picked,true)+'</div>'+
+ '<div class="line"><h3>账面库存</h3>'+figure('提单库存',bill-picked)+figure('商检库存',inspection-picked)+figure('已放未提',left,true)+figure('尚未放货',bill-issued)+'</div>'+
+ '<div class="meta"><b>航次资料</b><span>航次 V-001</span><span>免堆期 30 天</span><span>共 3 个垛位</span></div></div>'+
+ '<div class="dual">'+grid('全船提货小计','按运输方式',['提货方式','提货数量','占已提比重'],tickets.map(t=>row([t.mode,fmt(t.taken),(t.taken/picked*100).toFixed(1)+'%'])))+
+ grid('货种小计','按提单量分配',['货种','垛位','重量','已发运'],tickets.map(t=>row([t.ore,t.slot,fmt(t.weight),fmt(t.taken)])),id==='yard'?'focus':'')+'</div>';
+}
+function release(id){
+ const chain=id==='chain';
+ return '<div class="summary">'+figure('原放货量',sum('first'))+figure('追加放货',sum('extra'))+figure('出库单合计',issued)+figure('已放未提',left,true)+'</div><div class="tickets">'+tickets.map((t,i)=>'<article class="ticket '+(!chain&&i===1?'focus':'')+'"><div class="barhead"><h3>放货单 0'+(i+1)+'</h3><span class="tag '+(t.left?'':'done')+'">'+(t.left?'提货中':'已提完')+'</span></div><p>'+t.ore+' · '+t.slot+'</p><div class="trail"><span>买方'+t.who+'</span><i aria-hidden="true"></i><span>终端'+t.who+'</span></div><div class="val">分配<strong>'+fmt(t.sent)+'</strong></div><div class="val">已提<strong>'+fmt(t.taken)+'</strong></div><div class="val rest">还可提<strong>'+fmt(t.left)+'</strong></div><p>原放 '+fmt(t.first)+' · 追加 '+fmt(t.extra)+'</p></article>').join('')+'</div>'+
+ '<p class="footnote">三笔放货均已分配。每张卡片左侧是出库单收货人，右侧是最终收货人。本例按货权链分别核销，未提数量合计 '+fmt(left)+' 吨。</p>';
+}
+function dispatch(id){
+ const ts=tickets;
+ const title='提货执行明细';
+ const summary= (id==='audit'?figure('提单库存',bill-picked)+figure('商检库存',inspection-picked)+figure('已放未提',left)+figure('尚未放货',bill-issued,true):figure('提货计划',issued)+figure('累计已提',picked)+figure('计划待提',left,true)+figure('提单库存',bill-picked));
+ const rows=ts.map((t,i)=>row([t.mode,'买方'+t.who+' · '+t.ore,fmt(t.sent),fmt(t.taken),t.left?fmt(t.left):'<span class="ok">已提完</span>'],id==='mode'+i));
+ rows.push(row(['合计','',fmt(issued),fmt(picked),fmt(left)]));
+ const formula=id==='audit'?['商检库存 = 商检数 − 实际已提','99,800 − 72,000 = 27,800 吨']:['计划待提 = 计划数量 − 实际已提','86,000 − 72,000 = 14,000 吨'];
+ return '<div class="summary">'+summary+'</div>'+grid(title,'示例 01 轮 · V-001',['方式','买方与货种','计划量','已提量','待提量'],rows,'dispatch')+'<div class="formula"><span>'+formula[0]+'</span><strong>'+formula[1]+'</strong></div>';
+}
+
+const ledger=[[2026,1,0,0,7354418,7358636,0,4218,4218],[2026,2,1,1,18966442,19047178,0,80736,80736],[2026,2,1,2,7871725,7945524,0,73799,73799],[2026,2,0,3,8319727,5565460,2786607,null,32340],[2026,2,1,4,8582055,8631456,0,49401,49401],[2026,2,0,5,6500059,6558462,0,58403,58403],[2026,3,2,6,7928423,7922477,0,-5946,-5946],[2026,3,1,7,6394739,6424480,0,29741,29741],[2026,3,1,8,9721212,9789346,0,68134,68134],[2026,3,0,9,7785811,7837888,0,52077,52077],[2026,3,2,10,6300657,6285168,0,-15489,-15489],[2026,3,1,11,25250167,25408473,0,158306,158306],[2026,3,2,12,7789436,7755039,0,-34397,-34397],[2026,4,1,13,24252834,12632476,11671784,null,51426],[2026,4,2,14,17793895,17759621,0,-34274,-34274],[2026,4,1,15,15209668,15354355,0,144687,144687],[2026,4,0,16,9242319,9278392,0,36073,36073],[2026,4,1,17,21336162,21367198,0,31036,31036],[2026,5,1,18,23757106,23874870,0,117764,117764],[2026,5,2,19,10556910,5253246,5303664,null,0],[2026,5,2,20,26391056,26336543,0,-54513,-54513],[2026,5,0,21,9745140,9817852,0,72712,72712],[2026,6,1,22,23685685,23917373,0,231688,231688],[2026,6,0,23,6392681,6397003,0,4322,4322],[2026,6,1,24,10058823,10061688,0,2865,2865],[2026,6,1,25,12054753,12093879,0,39126,39126],[2026,7,1,26,12632921,12640239,0,7318,7318],[2026,8,1,27,8059606,8093061,0,33455,33455],[2026,8,1,28,16267445,16407372,0,139927,139927],[2026,8,2,29,15863180,9844544,6018636,null,0],[2026,8,0,30,11461363,11498220,0,36857,36857],[2026,8,1,31,9535616,9560126,0,24510,24510],[2026,8,2,32,16138805,9727252,6411553,null,0],[2026,9,1,33,9325995,9425748,0,99753,99753],[2026,9,1,34,8484057,6346214,2179354,null,41511],[2026,9,1,35,8674492,6057858,2668429,null,51795],[2026,10,1,36,8942892,8280800,716433,null,54341],[2026,10,1,37,9649152,8036650,1644742,null,32240],[2026,10,2,38,17943342,16333264,1621807,null,11729],[2026,10,3,39,9852811,9873143,0,20332,20332],[2026,11,0,40,9014767,4580545,4469761,null,35539],[2025,1,0,41,6479717,6484570,0,4853,4853],[2025,2,1,42,19888034,19881217,0,-6817,-6817],[2025,2,1,43,8023829,8025228,0,1399,1399],[2025,2,0,44,9105338,9140076,0,34738,34738],[2025,2,1,45,9013377,9081558,0,68181,68181],[2025,2,0,46,6720642,6758371,0,37729,37729],[2025,3,2,47,6647456,6630467,0,-16989,-16989],[2025,3,1,48,5497746,5504679,0,6933,6933],[2025,3,1,49,8133855,8157160,0,23305,23305],[2025,3,0,50,6887405,6926486,0,39081,39081],[2025,3,2,51,5104523,5072799,0,-31724,-31724],[2025,3,1,52,20324320,20399697,0,75377,75377],[2025,3,2,53,6591930,6586605,0,-5325,-5325],[2025,4,1,54,23786295,23878443,0,92148,92148],[2025,4,2,55,16468048,16393056,0,-74992,-74992],[2025,4,1,56,13512418,13620108,0,107690,107690],[2025,4,0,57,8868110,8914369,0,46259,46259],[2025,4,1,58,19261568,19408896,0,147328,147328],[2025,5,1,59,18926479,18912063,0,-14416,-14416],[2025,5,2,60,8705188,8654225,0,-50963,-50963],[2025,5,2,61,20732742,20576378,0,-156364,-156364],[2025,5,0,62,8310686,8337803,0,27117,27117],[2025,6,1,63,18600318,18743626,0,143308,143308],[2025,6,0,64,4784123,4774837,0,-9286,-9286],[2025,6,1,65,7681469,7728666,0,47197,47197],[2025,6,1,66,8761791,8791874,0,30083,30083],[2025,7,1,67,11556524,11576407,0,19883,19883],[2025,8,1,68,6241804,6282387,0,40583,40583],[2025,8,1,69,12542248,12554388,0,12140,12140],[2025,8,2,70,11774591,11692032,0,-82559,-82559],[2025,8,0,71,9449427,9504029,0,54602,54602],[2025,8,1,72,7795742,7846704,0,50962,50962],[2025,8,2,73,12986709,12960465,0,-26244,-26244],[2025,9,1,74,8932425,8988208,0,55783,55783],[2025,9,1,75,8310819,8335138,0,24319,24319],[2025,9,1,76,7932633,7987910,0,55277,55277],[2025,10,1,77,7153167,7199996,0,46829,46829],[2025,10,1,78,8414063,8432818,0,18755,18755],[2025,10,2,79,15807507,15789841,0,-17666,-17666],[2025,10,3,80,7856781,7865093,0,8312,8312],[2025,11,0,81,7706384,7757738,0,51354,51354]];
+const portNames=['甲港','乙港','丙港','丁港'];
+const buyers=['买方甲','买方乙','买方丙','买方丁','买方戊'];
+// Allocate synthetic destinations to each dispatch in 0.01 t units.
+const matrix=[[45,21,18,10,6],[18,46,15,12,9],[16,15,34,26,9],[19,23,6,21,31]];
+const lots=ledger.map(([year,month,port,call,qty,shipped,stock,gain,booked])=>{
+ const shares=matrix[port].map(v=>Math.floor(shipped*v/100));
+ shares[0]+=shipped-shares.reduce((a,v)=>a+v,0);
+ return {year,month,port,call,qty,shipped,stock,gain,booked,shares};
+});
+const periods=[[1,11,'1–11 月累计'],[1,3,'第一季度'],[4,6,'第二季度'],[7,9,'第三季度'],[10,11,'10–11 月']];
+const metrics=[['qty','操作量'],['shipped','发运量'],['gain','涨吨量']];
+const tons=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=(n,p)=>p?(100*n/p).toFixed(1)+'%':'—';
+const yoy=(v,p)=>p?((v>p?'+':v<p?'−':'')+pct(Math.abs(v-p),p)):v?'上期为零':'—';
+function aggregate(year,port=-1,start=1,end=11){
+ const data=lots.filter(r=>r.year===year&&(port===-1||r.port===port)&&r.month>=start&&r.month<=end);
+ const add=f=>data.reduce((a,r)=>a+f(r),0);
+ const closed=data.filter(r=>r.gain!==null);
+ const calls=rows=>new Set(rows.map(r=>r.call)).size;
+ const gain=add(r=>Math.max(0,r.gain||0)),loss=add(r=>Math.max(0,-(r.gain||0)));
+ return {qty:add(r=>r.qty),shipped:add(r=>r.shipped),stock:add(r=>r.stock),booked:add(r=>r.booked),calls:calls(data),closed:calls(closed),cleared:add(r=>r.gain===null?0:r.qty),gain,loss,net:gain-loss,shares:buyers.map((_,i)=>add(r=>r.shares[i]))};
+}
+let state={port:-1,period:0,metric:0,month:0,buyer:-1,weight:'',days:'7',rate:'0.12',open:false};
+let selected='ship';
+function announce(){document.dispatchEvent(new CustomEvent('prototypechange',{detail:{id:selected,...state}}))}
+function dashboard(){
+ return `<div class="dash">
+  <div class="dtools"><div><b>货主 A</b>　截至 2026 年 11 月 30 日</div>
+   <div><select id="di" aria-label="统计周期">${periods.map((p,i)=>`<option value="${i}" ${state.period===i?'selected':''}>${p[2]}</option>`).join('')}</select>
+   <select id="dp" aria-label="港口">${['全部港口',...portNames].map((n,i)=>`<option value="${i-1}" ${state.port===i-1?'selected':''}>${n}</option>`).join('')}</select>
+   <button id="feeJump">堆存费试算 ↓</button></div>
+  </div>
+  <div id="dresults"></div>
+  <section id="df" class="dcard"><div class="dheading"><h3>堆存费试算</h3><button type="button" data-full-fees>打开完整计算器 ↗</button></div>
+   <div class="dfields">
+    <label>计费吨数<input id="weight" type="number" inputmode="decimal" min="0" max="99999999" step="0.01"></label>
+    <label>计费天数<input id="days" type="number" inputmode="numeric" min="0" max="9999" step="1"></label>
+    <label>单价（元 / 吨·天）<input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.00001"></label>
+    <div>预计费用（元）<output id="charge" for="weight days rate" aria-live="polite"></output></div>
+   </div>
+   <p class="dexplain"><button id="useStock">代入所选库存</button>　按固定单价估算，计费天数请扣除免堆期。完整计算器另设示例船，支持阶梯费率和分批发运。</p>
+  </section>
+ </div>`;
+}
+const getTotals=y=>aggregate(y,state.port,...periods[state.period].slice(0,2));
+function barChart(){
+ const [start,end]=periods[state.period],key=metrics[state.metric][0];
+ const data=Array.from({length:end-start+1},(_,i)=>{const m=i+start;return [m,...[2026,2025].map(y=>aggregate(y,state.port,m,m)[key])]});
+ const max=Math.max(...data.flatMap(d=>d.slice(1)),1);
+ if(state.month<start||state.month>end)state.month=data.reduce((a,b)=>a[1]>=b[1]?a:b)[0];
+ const [m,a,b]=data.find(d=>d[0]===state.month);
+ return `<div class="dheading"><h3>月度对比</h3><div class="dtabs">${metrics.map(([,name],i)=>`<button data-metric="${i}" aria-pressed="${state.metric===i}">${name}</button>`).join('')}</div></div>
+ <div class="dlegend"><span>2026 年</span><span>2025 年</span><small>选择月份查看明细</small></div>
+ <div class="dplot">${data.map(([num,c,p])=>`<button data-month="${num}" aria-label="${num} 月，2026 年 ${tons(c)} 吨，2025 年 ${tons(p)} 吨" aria-pressed="${num===m}"><span><i style="height:${c/max*96}%"></i><i style="height:${p/max*96}%"></i></span>${num}</button>`).join('')}</div>
+ <div class="dinfo" aria-live="polite"><b>${m} 月${metrics[state.metric][1]}　${tons(a)} 吨</b><span>去年同期 ${tons(b)} 吨　同比 ${yoy(a,b)}</span></div>`;
+}
+function ranking(){
+ const c=getTotals(2026),p=getTotals(2025);
+ const order=buyers.map((_,i)=>i).sort((a,b)=>c.shares[b]-c.shares[a]);
+ if(state.buyer<0)state.buyer=order[0];
+ const i=state.buyer,v=c.shares[i],pv=p.shares[i];
+ const points=portNames.map((n,k)=>[n,aggregate(2026,k,...periods[state.period].slice(0,2)).shares[i],k]).filter(x=>x[1]&&(state.port===-1||x[2]===state.port)).sort((a,b)=>b[1]-a[1]);
+ return `<div class="dheading"><h3>买家流向</h3><small>按发运量模拟分配</small></div>
+ <div class="dranks">${order.map(j=>`<button data-buyer="${j}" aria-pressed="${j===i}"><span>${buyers[j]}</span><span class="dtrack"><i style="width:${100*c.shares[j]/(c.shipped||1)}%"></i></span><strong>${tons(c.shares[j])}</strong><span>${pct(c.shares[j],c.shipped)}</span></button>`).join('')}</div>
+ <div class="dinfo" aria-live="polite"><b>${buyers[i]}　同比 ${yoy(v,pv)}</b><span>${points.length?points.map(([n,x])=>n+' '+pct(x,v)).join('　'):'所选范围暂无发运'}</span></div>`;
+}
+function renderData(){
+ const a=getTotals(2026),b=getTotals(2025);
+ const metric=(name,key,foot='')=>`<div><span>${name}</span><strong>${tons(a[key])}</strong><small>${foot||'同比 '+yoy(a[key],b[key])}</small></div>`;
+ const rate=a.cleared?(a.net/a.cleared*100).toFixed(3)+'%':'—';
+ by('dresults').innerHTML=`${!a.calls?'<p role="status" style="padding:5px 0 12px;color:#8b5126">所选时段与港口无航次，请调整筛选条件。</p>':''}<div class="dkpis" aria-live="polite">
+ ${metric('累计操作量','qty')}${metric('总涨吨量','gain',!a.closed?'暂无清底船次':'')}${metric('累计发运量','shipped')}${metric('账面库存','stock',a.calls+' 船次 · 已清底 '+a.closed)}
+ </div>
+ <div class="dsub"><span>亏吨 <b>${tons(a.loss)}</b></span><span>净涨亏 <b>${tons(a.net)}</b></span><span>净涨亏率 <b>${rate}</b></span></div>
+ <div class="dblocks"><section class="dcard" id="trend">${barChart()}</section><section class="dcard" id="dist">${ranking()}</section></div>
+ <details class="detailnotes" ${state.open?'open':''}><summary>查看去年同期与统计口径</summary>
+ <table><thead><tr><th>指标</th><th>2026 年</th><th>2025 年</th></tr></thead><tbody>
+ ${[['操作量','qty'],['总涨吨量','gain'],['亏吨量','loss'],['发运量','shipped'],['账面库存','stock'],['已清底 / 船次','closed']].map(([n,key])=>`<tr><td>${n}</td>${[a,b].map(t=>`<td>${key==='closed'?t.closed+' / '+t.calls:tons(t[key])}</td>`).join('')}</tr>`).join('')}
+ </tbody></table><p>按航次所属月份、同一港口范围比较两年同期。操作量取商检量，涨吨和亏吨分别合计已清底航次的正差和负差绝对值，净涨亏率按清底商检量加权。去年同期为零时不计算增幅。</p>
+ <p>所选航次当前的账面库存为商检量 ${tons(a.qty)} 吨，加已确认调整量 ${tons(a.booked)} 吨，减累计发运量 ${tons(a.shipped)} 吨。未清底航次的调整量暂不计入总涨吨。</p></details>`;
+ by('dresults').querySelector('details').ontoggle=e=>{state.open=e.target.open;announce()};
+ if(state.weight==='')state.weight=(a.stock/100).toFixed(2);
+ for(const key of ['weight','days','rate'])by(key).value=state[key];
+ feeValue();announce();
+}
+function feeValue(){
+ const keys=['weight','days','rate'];
+ const invalid=keys.filter(k=>!by(k).value||!by(k).validity.valid);
+ for(const k of keys)by(k).setAttribute('aria-invalid',String(invalid.includes(k)));
+ if(invalid.length||!Number.isInteger(by('days').valueAsNumber)){by('charge').textContent=invalid.includes('days')?'请输入有效整数天数':'请检查吨数或单价';return}
+ const cents=Math.round(Number(by('weight').value)*100);
+ const rate=Math.round(Number(by('rate').value)*100000);
+ const total=(BigInt(cents)*BigInt(rate)*BigInt(by('days').valueAsNumber)+50000n)/100000n;
+ by('charge').textContent=(total/100n).toLocaleString('en-US')+'.'+String(total%100n).padStart(2,'0');
+}
+const holder=by('view');
+holder.addEventListener('input',e=>{
+ if(!['days','weight','rate'].includes(e.target.id))return;
+ state[e.target.id]=e.target.value;feeValue();announce();
+});
+holder.addEventListener('change',e=>{
+ if(!['di','dp'].includes(e.target.id))return;
+ state[e.target.id==='di'?'period':'port']=Number(e.target.value);state.month=0;state.buyer=-1;state.weight='';renderData();
+});
+holder.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='feeJump'){by('df').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});by('weight').focus({preventScroll:true});return}
+ if(b.id==='useStock'){by('weight').value=(getTotals(2026).stock/100).toFixed(2);by('weight').dispatchEvent(new Event('input',{bubbles:true}));return}
+ for(const k of ['metric','month','buyer'])if(b.hasAttribute('data-'+k)){
+   state[k]=Number(b.dataset[k]);if(k==='metric')state.month=0;
+   const box=by(k==='buyer'?'dist':'trend');
+   box.innerHTML=k==='buyer'?ranking():barChart();
+   box.querySelector('[data-'+k+'="'+state[k]+'"]').focus({preventScroll:true});announce();return;
+ }
+});
+
+function choose(id){
+ if(!Object.hasOwn(notes,id))return;
+ selected=id;document.body.classList.toggle('is-panel',id==='dashboard');
+
+ const [index,note]=notes[id];
+ for(const button of by('route').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.node===id));
+ by('title').textContent=['航次总览','放货流向与货权链','提货与对账','客户数据面板'][index];
+ by('note').innerHTML=note;
+ by('view').innerHTML=[overview,release,dispatch,dashboard][index](id);
+ if(id==='dashboard')renderData();
+ else announce();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&by('view').animate)by('view').animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+}
+
+function activate(id){
+ const wasDash=selected==='dashboard';
+ choose(id);
+ const board=document.querySelector('.board');
+ const top=board.getBoundingClientRect().top;
+ if(id==='dashboard'||wasDash||matchMedia('(max-width:980px)').matches){
+  if(id==='dashboard')window.scrollTo({top:0,behavior:'instant'});
+  else if(top>30||top<-30)window.scrollBy({top:top-8,behavior:wasDash||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ }
+}
+by('visit').onclick=()=>{activate('dashboard');by('route').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+by('route').addEventListener('click',e=>{const b=e.target.closest('button');if(b)activate(b.dataset.node)});
+window.resumePrototype=s=>{if(!s)return;Object.keys(state).forEach(k=>{if(k in s)state[k]=s[k]});choose(s.id)};
+by('backTop').onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+choose('ship');
+})();
+</script>
+</body>
+</html>
